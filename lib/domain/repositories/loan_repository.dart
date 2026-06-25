@@ -9,6 +9,7 @@ class DashboardStats {
     required this.overdueLoans,
     required this.totalLoanedAmount,
     required this.totalCollectedAmount,
+    required this.pendingFeeAmount,
     required this.outstandingBalance,
   });
 
@@ -18,6 +19,7 @@ class DashboardStats {
   final int overdueLoans;
   final double totalLoanedAmount;
   final double totalCollectedAmount;
+  final double pendingFeeAmount;
   final double outstandingBalance;
 }
 

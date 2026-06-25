@@ -128,6 +128,11 @@ class _DashboardBody extends StatelessWidget {
               icon: Icons.savings,
             ),
             SummaryCard(
+              title: 'Fee Pending',
+              value: AppFormatters.currency.format(stats.pendingFeeAmount),
+              icon: Icons.receipt_long,
+            ),
+            SummaryCard(
               title: 'Outstanding',
               value: AppFormatters.currency.format(stats.outstandingBalance),
               icon: Icons.account_balance_wallet,

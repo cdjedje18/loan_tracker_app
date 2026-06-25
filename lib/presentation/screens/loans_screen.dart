@@ -131,7 +131,9 @@ class LoansScreen extends ConsumerWidget {
                           Expanded(
                             child: Text(
                               'Loan #${loan.id ?? '-'}',
-                              style: const TextStyle(fontWeight: FontWeight.w700),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           LoanStatusBadge(status: loan.status),
@@ -154,10 +156,7 @@ class LoansScreen extends ConsumerWidget {
                         },
                         itemBuilder: (context) => const [
                           PopupMenuItem(value: 'edit', child: Text('Edit')),
-                          PopupMenuItem(
-                            value: 'delete',
-                            child: Text('Delete'),
-                          ),
+                          PopupMenuItem(value: 'delete', child: Text('Delete')),
                         ],
                       ),
                       onTap: () {

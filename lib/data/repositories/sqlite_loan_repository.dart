@@ -219,6 +219,14 @@ class SqliteLoanRepository implements LoanRepository {
     final totalLoanedRow = await db.rawQuery(
       'SELECT COALESCE(SUM(amount + fee), 0) AS amount FROM loan',
     );
+    final pendingFeeRow = await db.rawQuery(
+      '''
+      SELECT COALESCE(SUM(fee), 0) AS amount
+      FROM loan
+      WHERE status != ?
+      ''',
+      [LoanStatus.completed.dbValue],
+    );
     final collectedRow = await db.rawQuery(
       'SELECT COALESCE(SUM(amount), 0) AS amount FROM payment',
     );
@@ -248,6 +256,8 @@ class SqliteLoanRepository implements LoanRepository {
       totalLoanedAmount: ((totalLoanedRow.first['amount'] as num?) ?? 0)
           .toDouble(),
       totalCollectedAmount: ((collectedRow.first['amount'] as num?) ?? 0)
+          .toDouble(),
+      pendingFeeAmount: ((pendingFeeRow.first['amount'] as num?) ?? 0)
           .toDouble(),
       outstandingBalance:
           (((totalLoanedRow.first['amount'] as num?) ?? 0).toDouble() -
